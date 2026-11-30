@@ -1,77 +1,52 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | RooRide</title>
-    <link rel="stylesheet" href="admin-dashboard.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="admin-dashboard.js" defer></script>
-</head>
-<body>
-    <header class="topbar">
-        <div class="brand">Roo<span>Ride</span> <small>/ Admin</small></div>
-        <div class="admin-name"><span class="avatar">A</span> Administrator</div>
-    </header>
-    <div class="layout">
-        <aside class="sidebar">
-            <p class="nav-label">MANAGEMENT</p>
-            <nav aria-label="Admin navigation" id="navigation">
-                <button class="nav-button active" data-page="overview">Overview</button>
-                <button class="nav-button" data-page="users">Users</button>
-                <button class="nav-button" data-page="drivers">Drivers &amp; vehicles</button>
-                <button class="nav-button" data-page="verification">Verification</button>
-                <button class="nav-button" data-page="rides">Rides</button>
-                <button class="nav-button" data-page="bookings">Bookings</button>
-                <p class="nav-label">ROORIDE MODULES</p>
-                <button class="nav-button" data-page="campus">CampusConnect</button>
-                <button class="nav-button" data-page="green">GreenImpact</button>
-                <button class="nav-button" data-page="rewards">EcoRewards</button>
-                <button class="nav-button" data-page="complaints">Complaints &amp; feedback</button>
-                <button class="nav-button" data-page="reports">Analytics &amp; reports</button>
-            </nav>
-            <button class="logout" id="logout">Log out <span>↗</span></button>
-        </aside>
-        <main id="main">
-            <div class="page-heading"><div><p class="eyebrow">ADMINISTRATOR PORTAL</p><h1 id="pageTitle">Overview<span>.</span></h1></div><span class="demo-label">DEMO DATA</span></div>
-            <p id="notice" role="status" aria-live="polite" hidden></p>
-            <section id="overview">
-                <div class="welcome">
-                    <div><p class="eyebrow">SMART &amp; SUSTAINABLE MOBILITY</p><h2>Building better journeys.</h2><p>Welcome back, Admin! Here's what's happening across RooRide.</p></div>
-                    <!-- Connected City: simple SVG shapes, no image file needed. -->
-                    <svg class="city" viewBox="0 0 500 245" role="img" aria-label="Illustration of a connected city, university, car and trees">
-                        <circle cx="250" cy="110" r="96" fill="#e8ebd7"/>
-                        <circle cx="332" cy="47" r="24" fill="#ffcf53"/>
-                        <g fill="#b7cdaa"><rect x="65" y="97" width="53" height="104" rx="4"/><rect x="126" y="62" width="49" height="139" rx="4"/><rect x="365" y="83" width="53" height="118" rx="4"/><rect x="425" y="121" width="35" height="80" rx="3"/></g>
-                        <g fill="#fff4e2">
-                            <path d="M76 110h10v11H76z M97 110h10v11H97z M76 135h10v11H76z M97 135h10v11H97z M76 160h10v11H76z M97 160h10v11H97z M137 75h10v13h-10z M155 75h10v13h-10z M137 100h10v13h-10z M155 100h10v13h-10z M137 125h10v13h-10z M155 125h10v13h-10z M376 95h11v13h-11z M397 95h11v13h-11z M376 120h11v13h-11z M397 120h11v13h-11z M376 145h11v13h-11z M397 145h11v13h-11z"/>
-                        </g>
-                        <path d="M179 201 V100 L249 61 L319 100 V201 Z" fill="#07552c"/><path d="M169 105 L249 57 L329 105" fill="none" stroke="#07552c" stroke-width="9" stroke-linecap="round"/>
-                        <rect x="232" y="151" width="34" height="50" rx="3" fill="#ffb600"/><circle cx="249" cy="104" r="14" fill="#fff4e2"/><path d="M249 95 V104 L256 109" fill="none" stroke="#07552c" stroke-width="2.5" stroke-linecap="round"/>
-                        <g fill="#e3ebd9"><rect x="196" y="130" width="19" height="35" rx="3"/><rect x="282" y="130" width="19" height="35" rx="3"/></g>
-                        <path d="M26 202 H474" stroke="#07552c" stroke-width="3" stroke-linecap="round"/>
-                        <path d="M76 57 Q165 -5 249 37 Q343 0 430 56" fill="none" stroke="#08784c" stroke-width="2" stroke-dasharray="6 7"/>
-                        <g fill="#ffb600" stroke="#fff4e2" stroke-width="4"><circle cx="76" cy="57" r="11"/><circle cx="249" cy="37" r="11"/><circle cx="430" cy="56" r="11"/></g>
-                        <g transform="translate(96 172)"><path d="M0 8 L9 -9 H55 L71 8 L83 14 V30 H-7 V16 Z" fill="#ffb600"/><path d="M16 -3 H50 L61 8 H9 Z" fill="#fff4e2"/><path d="M34 -3 V8" stroke="#07552c" stroke-width="2"/><circle cx="12" cy="29" r="10" fill="#07552c"/><circle cx="64" cy="29" r="10" fill="#07552c"/><circle cx="12" cy="29" r="4" fill="#fff4e2"/><circle cx="64" cy="29" r="4" fill="#fff4e2"/></g>
-                        <g transform="translate(345 147)"><rect x="-3" y="24" width="6" height="30" fill="#07552c"/><circle cy="8" r="23" fill="#08784c"/><circle cx="-14" cy="21" r="16" fill="#77a668"/><circle cx="14" cy="20" r="16" fill="#77a668"/></g>
-                        <path d="M369 221 Q389 197 412 215 Q394 237 369 221" fill="#87ac66"/><path d="M365 228 L399 216" stroke="#07552c" stroke-width="2"/>
-                    </svg>
-                </div>
-                <div class="stats" id="stats"></div>
-                <div class="impact panel"><div class="section-heading"><h2>GreenImpact</h2><span>Completed shared rides</span></div><div class="impact-grid" id="impactStats"></div><p class="small">Estimated savings under the demo separate-car baseline.</p></div>
-                <div class="panel"><div class="section-heading"><h2>Recent driver registrations</h2><button class="text-button" data-go="verification">View verification →</button></div><div id="recentDrivers" class="table-wrap"></div></div>
-            </section>
-            <section id="management" hidden>
-                <div class="panel">
-                    <div class="section-heading"><h2 id="sectionTitle"></h2></div>
-                    <p id="description" class="muted"></p>
-                    <div id="filters"><label for="search">Search records</label><input id="search" type="search" placeholder="Search by name, ID or status"></div>
-                    <div id="records" class="table-wrap"></div>
-                    <div id="extra"></div>
-                </div>
-            </section>
-            <footer>© 2026 RooRide · Administrator Portal · University project demonstration</footer>
-        </main>
-    </div>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard | RooRide</title>
+<link href="admin-dashboard.css?v=8" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<meta content="light" name="color-scheme"/><link href="dashboard-theme.css?v=8" rel="stylesheet"/><script defer="" src="dashboard-charts.js?v=8"></script><script defer="" src="admin-dashboard.js?v=8"></script></head>
+<body class="rr-dashboard rr-admin">
+<header class="topbar"><div class="premium-search"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"></path></svg><input aria-label="Find a dashboard section" autocomplete="off" id="premium-search" placeholder="Search dashboard sections…" type="search"/><kbd>/</kbd><div class="premium-search-results" hidden="" id="premium-search-results"></div></div>
+
+<div class="admin-name"><button aria-controls="admin-sidebar" aria-expanded="false" class="secondary menu-toggle" id="admin-menu">Menu</button><span class="avatar">A</span> Admin</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="admin-sidebar"><div class="brand premium-brand"><img alt="RooRide" src="dashboard-logo.png"/></div>
+<p class="nav-label">Main</p>
+<nav aria-label="Admin navigation" id="navigation">
+<button aria-current="page" class="nav-button active" data-page="overview"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10h-6v-6H9v6H3z"></path></svg>Dashboard</button>
+<button class="nav-button" data-page="users"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-3a7 7 0 0 1 14 0v3 M17 4a4 4 0 0 1 0 8 M19 15a5 5 0 0 1 3 5"></path></svg>Users</button>
+<button class="nav-button" data-page="drivers"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 16l2-7h14l2 7v4h-3v-3H6v3H3z M7 13h2 M15 13h2"></path></svg>Drivers &amp; vehicles</button>
+<button class="nav-button" data-page="verification"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7z M8 12l3 3 5-5"></path></svg>Verification</button>
+<button class="nav-button" data-page="rides"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 16l2-7h14l2 7v4h-3v-3H6v3H3z M7 13h2 M15 13h2"></path></svg>Rides</button>
+<button class="nav-button" data-page="bookings"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M5 4h14v16H5z M8 9h8 M8 13h8 M8 17h5"></path></svg>Bookings</button>
+<p class="nav-label">Tools</p>
+<button class="nav-button" data-page="campus"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z M6 11v6l6 3 6-3v-6"></path></svg>CampusConnect</button>
+<button class="nav-button" data-page="green"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M20 4C7 3 3 8 5 16c7 4 15-1 15-12z M4 21l11-12"></path></svg>GreenImpact</button>
+<button class="nav-button" data-page="rewards"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M8 3h8v9l-4 3-4-3z M8 5H4v3a4 4 0 0 0 4 4 M16 5h4v3a4 4 0 0 1-4 4 M12 15v5 M8 21h8"></path></svg>EcoRewards</button>
+<button class="nav-button" data-page="complaints"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4z M8 9h8 M8 13h5"></path></svg>Complaints &amp; feedback</button>
+<button class="nav-button" data-page="reports"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M4 20V4 M4 20h17 M8 16v-4 M13 16V7 M18 16v-8"></path></svg>Analytics &amp; reports</button>
+</nav>
+<button class="logout" id="logout">Log out <span>↗</span></button>
+</aside>
+<main id="main">
+<div class="page-heading"><div><h1 id="pageTitle">Hello, Admin</h1><p class="premium-subtitle">Monitor platform activity, users and ride operations at a glance.</p></div><span class="sample-label">SAMPLE RECORDS</span></div>
+<p aria-live="polite" hidden="" id="notice" role="status"></p>
+<section id="overview"><div class="premium-overview"><div class="premium-main"><div class="stats" id="stats"></div><div class="panel rr-chart"><div class="section-heading"><h2>Platform performance</h2><span class="rr-period">By status</span></div><p class="rr-chart-sub">Ride status across the sample platform records</p><div class="premium-chart-body"><div class="premium-chart-total"><strong id="rr-chart-total">0</strong><p>Sample records</p><span>Current session</span></div><div class="premium-chart-area"><div aria-label="Status counts" class="rr-bars" id="rr-chart-bars" role="group"></div></div></div></div><div class="panel premium-recent"><div class="section-heading"><div><h2>Recent ride operations</h2><p class="rr-chart-sub">Latest platform rides and their status</p></div><button class="text-button" data-go="rides">View all →</button></div><div class="table-wrap" id="premium-recent"></div></div></div><div class="premium-aside"><button class="premium-summary summary-dark" data-go="verification"><span class="summary-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7z M8 12l3 3 5-5"></path></svg></span><span class="summary-copy"><strong><span id="premium-summary-0">0</span> Pending approvals</strong><small>Driver applications to review</small></span><span aria-hidden="true" class="summary-arrow">→</span></button><button class="premium-summary summary-light" data-go="users"><span class="summary-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-3a7 7 0 0 1 14 0v3 M17 4a4 4 0 0 1 0 8 M19 15a5 5 0 0 1 3 5"></path></svg></span><span class="summary-copy"><strong><span id="premium-summary-1">0</span> Active users</strong><small>Accounts currently active</small></span><span aria-hidden="true" class="summary-arrow">→</span></button><div class="rr-feature"><h2>RooRide platform performance report</h2><p hidden="" id="welcome-text"></p><button class="rr-feature-btn" data-go="reports">View reports <span aria-hidden="true">→</span></button><svg aria-hidden="true" class="premium-car" viewBox="0 0 230 106"><ellipse cx="124" cy="89" fill="#062e20" opacity=".4" rx="97" ry="8"></ellipse><path d="M26 65l15-8 19-25q6-8 18-9h65q12 0 20 9l23 25 19 7q8 3 9 12v7H18V75q0-7 8-10z" fill="#f2f4ed" stroke="#b5c1b6" stroke-width="1.5"></path><path d="M62 37q5-8 16-9h27v27H48z M111 28h30q10 1 15 8l19 19h-64z" fill="#294b42"></path><path d="M28 66h24l-4 7H25z M188 66h20v8h-24z" fill="#e7bf58"></path><path d="M75 59h25 M119 59h23" stroke="#8b9c8e" stroke-linecap="round" stroke-width="2.5"></path><path d="M20 82h191" stroke="#5f7668" stroke-width="3"></path><g fill="#202a27"><circle cx="57" cy="83" r="15"></circle><circle cx="173" cy="83" r="15"></circle></g><g fill="#bfcac3" stroke="#f4f5ef" stroke-width="2"><circle cx="57" cy="83" r="7"></circle><circle cx="173" cy="83" r="7"></circle></g></svg></div><div class="panel premium-insights"><h2>Platform insights</h2><div class="premium-insight"><span class="insight-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 20V4 M4 20h17 M8 16v-4 M13 16V7 M18 16v-8"></path></svg></span><div class="insight-copy"><h3>Ride activity</h3><div class="insight-content" id="premium-rr-insight-rides"></div><button class="text-button" data-go="rides">View details →</button></div></div><div class="premium-insight"><span class="insight-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 4C7 3 3 8 5 16c7 4 15-1 15-12z M4 21l11-12"></path></svg></span><div class="insight-copy"><h3>Environmental impact</h3><div class="insight-content" id="premium-impactStats"></div><button class="text-button" data-go="green">View details →</button></div></div><div class="premium-insight"><span class="insight-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7z M8 12l3 3 5-5"></path></svg></span><div class="insight-copy"><h3>Driver registrations</h3><div class="insight-content" id="premium-recentDrivers"></div><button class="text-button" data-go="verification">View details →</button></div></div></div></div></div><details class="panel premium-more"><summary>More overview details</summary><div class="premium-detail-grid"><div><h3>Environmental impact</h3><div class="impact-grid" id="impactStats"></div></div><div><h3>Driver registrations</h3><div class="table-wrap" id="recentDrivers"></div></div></div></details></section>
+<section hidden="" id="management">
+<div class="panel">
+<div class="section-heading"><h2 id="sectionTitle"></h2></div>
+<p class="muted" id="description"></p>
+<div id="filters"><label for="search">Search records</label><input id="search" placeholder="Search by name, ID or status" type="search"/></div>
+<div class="table-wrap" id="records"></div>
+<div id="extra"></div>
+</div>
+</section>
+<footer>© 2026 RooRide. All rights reserved. Made by SKJ.</footer>
+</main>
+</div>
 </body>
 </html>

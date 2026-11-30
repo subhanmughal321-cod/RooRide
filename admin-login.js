@@ -1,4 +1,4 @@
-// Sample administrator account. For a frontend demo only.
+// Sample administrator account for local frontend testing only.
 // Real admin authentication must be implemented on the server.
 const admin = {
     email: "admin@example.com",
@@ -11,7 +11,7 @@ const password = document.getElementById("adminPassword");
 const message = document.getElementById("message");
 const toggle = document.getElementById("togglePassword");
 const successPanel = document.getElementById("successPanel");
-const demoInfo = document.getElementById("demoInfo");
+const sampleInfo = document.getElementById("sampleInfo");
 
 // Show and hide the password.
 toggle.addEventListener("click", function () {
@@ -31,16 +31,16 @@ form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (email.value.trim().toLowerCase() === admin.email &&
         password.value === admin.password) {
-        // Remember the demo login for this browser tab only.
-        sessionStorage.setItem("roorideAdminDemo", "yes");
+        // Remember the local login for this browser tab only.
+        sessionStorage.setItem("roorideAdminSession", "yes");
         window.location.href = "admin-dashboard.html";
     } else {
         message.textContent = "Incorrect administrator email or password.";
     }
 });
 
-// Fill the form using demo credentials.
-document.getElementById("demoButton").addEventListener("click", function () {
+// Fill the form using sample credentials.
+document.getElementById("sampleButton").addEventListener("click", function () {
     email.value = admin.email;
     password.value = admin.password;
     message.textContent = "";
@@ -51,8 +51,8 @@ document.getElementById("demoButton").addEventListener("click", function () {
 document.getElementById("logoutButton").addEventListener("click", function () {
     successPanel.hidden = true;
     form.hidden = false;
-    demoInfo.hidden = false;
-    demoInfo.open = false;
+    sampleInfo.hidden = false;
+    sampleInfo.open = false;
     form.reset();
     email.focus();
 });

@@ -1,367 +1,307 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RooRide Driver Dashboard</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="driver-dashboard.css?v=7">
-</head>
-<body>
-  <div class="dashboard-layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-top">
-        <img src="logo(2).png" alt="RooRide Logo" class="sidebar-logo">
-        <button class="menu-close" id="menuClose">✕</button>
-      </div>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RooRide Driver Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="driver-dashboard.css?v=8" rel="stylesheet"/>
+<meta content="light" name="color-scheme"/><link href="dashboard-theme.css?v=8" rel="stylesheet"/><script defer="" src="dashboard-charts.js?v=8"></script><script defer="" src="driver-dashboard.js?v=8"></script></head>
+<body class="rr-dashboard rr-driver">
+<div class="dashboard-layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-top">
+<a class="brand premium-brand" href="index.html"><img alt="RooRide" src="dashboard-logo.png"/></a>
+<button aria-label="Close menu" class="menu-close" id="menuClose">✕</button>
+</div>
 
-      <div class="driver-card">
-        <div class="driver-avatar">D</div>
-        <div>
-          <h3>Driver</h3>
-          <p>Verified pending demo</p>
-        </div>
-      </div>
+<nav class="sidebar-nav">
+<p class="nav-label">Main</p><button aria-current="page" class="nav-item active" data-section="overview"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10h-6v-6H9v6H3z"></path></svg>Dashboard</button>
+<button class="nav-item" data-section="publishRide"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M12 4v16 M4 12h16"></path></svg>Publish a ride</button>
+<button class="nav-item" data-section="myRides"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 16l2-7h14l2 7v4h-3v-3H6v3H3z M7 13h2 M15 13h2"></path></svg>My rides</button>
+<button class="nav-item" data-section="bookingRequests"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M5 4h14v16H5z M8 9h8 M8 13h8 M8 17h5"></path></svg>Booking requests</button>
+<button class="nav-item" data-section="vehicles"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 16l2-7h14l2 7v4h-3v-3H6v3H3z M7 13h2 M15 13h2"></path></svg>My vehicles</button>
+<button class="nav-item" data-section="verification"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7z M8 12l3 3 5-5"></path></svg>Verification</button>
+<p class="nav-label">Tools</p><button class="nav-item" data-section="greenImpact"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M20 4C7 3 3 8 5 16c7 4 15-1 15-12z M4 21l11-12"></path></svg>GreenImpact</button>
+<button class="nav-item" data-section="saveMore"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 6h18v13H3z M3 10h18 M15 15h3"></path></svg>SaveMore</button>
+<button class="nav-item" data-section="ecoRewards"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M8 3h8v9l-4 3-4-3z M8 5H4v3a4 4 0 0 0 4 4 M16 5h4v3a4 4 0 0 1-4 4 M12 15v5 M8 21h8"></path></svg>EcoRewards</button>
+<button class="nav-item" data-section="commutePlanner"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M8 3v6 M16 3v6 M4 11h16"></path></svg>CommutePlanner</button>
+<button class="nav-item" data-section="safeTravel"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7z M8 12l3 3 5-5"></path></svg>SafeTravel</button>
+<button class="nav-item" data-section="connect"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4z M8 9h8 M8 13h5"></path></svg>Connect</button>
+<p class="nav-label">Account</p><button class="nav-item" data-section="profile"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2"></path></svg>Profile</button>
+</nav>
+<a class="logout-link" href="login.html">Log out</a>
+</aside>
+<div class="page-area">
+<header class="topbar">
+<div class="premium-search"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"></path></svg><input aria-label="Find a dashboard section" autocomplete="off" id="premium-search" placeholder="Search dashboard sections…" type="search"/><kbd>/</kbd><div class="premium-search-results" hidden="" id="premium-search-results"></div></div><button aria-label="Open menu" class="menu-open" id="menuOpen">☰</button>
 
-      <nav class="sidebar-nav">
-        <button class="nav-item active" data-section="overview">Overview</button>
-        <button class="nav-item" data-section="publishRide">Publish a ride</button>
-        <button class="nav-item" data-section="myRides">My rides</button>
-        <button class="nav-item" data-section="bookingRequests">Booking requests</button>
-        <button class="nav-item" data-section="vehicles">My vehicles</button>
-        <button class="nav-item" data-section="verification">Verification</button>
-        <button class="nav-item" data-section="greenImpact">GreenImpact</button>
-        <button class="nav-item" data-section="saveMore">SaveMore</button>
-        <button class="nav-item" data-section="ecoRewards">EcoRewards</button>
-        <button class="nav-item" data-section="commutePlanner">CommutePlanner</button>
-        <button class="nav-item" data-section="safeTravel">SafeTravel</button>
-        <button class="nav-item" data-section="connect">Connect</button>
-        <button class="nav-item" data-section="profile">Profile</button>
-      </nav>
+<div class="topbar-actions"><span class="sample-label">SAMPLE RECORDS</span>
+<button class="small-btn" id="quickRideBtn">Offer a ride</button><button aria-label="Driver profile" class="avatar" data-go="profile">D</button>
+</div>
+</header><div class="premium-driver-heading">
+<h1 id="driver-page-title">Hello, Driver</h1>
+<p>Manage your rides, passenger requests and daily commute.</p>
+</div>
+<main class="content-area">
+<section class="dashboard-section active" id="overview"><div class="premium-overview"><div class="premium-main"><div class="stats-grid fade-up">
+<div class="stat-card"><span class="metric-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 16l2-7h14l2 7v4h-3v-3H6v3H3z M7 13h2 M15 13h2"></path></svg></span>
+<h3>Total rides</h3>
+<p id="statRides">0</p>
+<span>Published sample rides</span>
+<button aria-label="View rides" class="metric-arrow" data-go="myRides">→</button></div>
+<div class="stat-card"><span class="metric-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M8 3v6 M16 3v6 M4 11h16"></path></svg></span>
+<h3>Upcoming rides</h3>
+<p id="statEarnings">0</p>
+<span>In your schedule</span>
+<button aria-label="View rides" class="metric-arrow" data-go="myRides">→</button></div>
+<div class="stat-card"><span class="metric-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 20V4 M4 20h17 M8 16v-4 M13 16V7 M18 16v-8"></path></svg></span>
+<h3>Completed rides</h3>
+<p id="statPassengers">0</p>
+<span>Finished sample rides</span>
+<button aria-label="View rides" class="metric-arrow" data-go="myRides">→</button></div>
 
-      <a class="logout-link" href="login.html">Log out</a>
-    </aside>
-
-    <div class="page-area">
-      <header class="topbar">
-        <button class="menu-open" id="menuOpen">☰</button>
-        <div>
-          <h1>Driver Dashboard</h1>
-          <p>Manage trips, passengers and your RooRide performance.</p>
-        </div>
-        <div class="topbar-actions">
-          <button class="small-btn" id="quickRideBtn">+ Quick ride</button>
-        </div>
-      </header>
-
-      <main class="content-area">
-        <section class="dashboard-section active" id="overview">
-          <div class="hero-box fade-up">
-            <div class="hero-text">
-              <span class="tag">RooRide Driver</span>
-              <h2>Offer rides, fill seats and earn smarter.</h2>
-              <p>Publish your route, manage booking requests and track your earnings, fuel savings and eco impact in one place.</p>
-              <div class="hero-buttons">
-                <button class="primary-btn" data-go="publishRide">Publish a ride</button>
-                <button class="secondary-btn" data-go="bookingRequests">View requests</button>
-              </div>
-            </div>
-            <div class="hero-image-box">
-              <img src="RooRide_Driver_Dashboard_Illustration.png" alt="Driver Dashboard Illustration">
-            </div>
-          </div>
-
-          <div class="stats-grid fade-up">
-            <div class="stat-card">
-              <h3>Total rides</h3>
-              <p id="statRides">18</p>
-              <span>This month</span>
-            </div>
-            <div class="stat-card">
-              <h3>Total earnings</h3>
-              <p id="statEarnings">Rs. 14,500</p>
-              <span>Shared contributions</span>
-            </div>
-            <div class="stat-card">
-              <h3>Passengers served</h3>
-              <p id="statPassengers">47</p>
-              <span>Across all rides</span>
-            </div>
-            <div class="stat-card">
-              <h3>Average rating</h3>
-              <p id="statRating">4.8</p>
-              <span>Based on reviews</span>
-            </div>
-          </div>
-
-          <div class="two-col-layout fade-up">
-            <div class="panel">
-              <div class="panel-head">
-                <h3>Today's schedule</h3>
-              </div>
-              <ul class="list-box" id="todayScheduleList"></ul>
-            </div>
-            <div class="panel">
-              <div class="panel-head">
-                <h3>Latest updates</h3>
-              </div>
-              <ul class="list-box" id="updatesList"></ul>
-            </div>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="publishRide">
-          <div class="panel fade-up">
-            <div class="panel-head">
-              <h3>Publish a ride</h3>
-              <p>Create a new trip offer for passengers.</p>
-            </div>
-            <form class="form-grid" id="rideForm">
-              <div class="form-group">
-                <label for="from">Leaving from</label>
-                <input type="text" id="from" placeholder="e.g. Satellite Town" required>
-              </div>
-              <div class="form-group">
-                <label for="to">Going to</label>
-                <input type="text" id="to" placeholder="e.g. GIFT University" required>
-              </div>
-              <div class="form-group">
-                <label for="rideDate">Date</label>
-                <input type="date" id="rideDate" required>
-              </div>
-              <div class="form-group">
-                <label for="rideTime">Time</label>
-                <input type="time" id="rideTime" required>
-              </div>
-              <div class="form-group">
-                <label for="seatCount">Available seats</label>
-                <select id="seatCount" required>
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="fare">Fare per seat (Rs.)</label>
-                <input type="number" id="fare" min="50" placeholder="150" required>
-              </div>
-              <div class="form-group full-width">
-                <label for="notes">Ride notes</label>
-                <textarea id="notes" rows="4" placeholder="Pickup point, women-only, luggage info, etc."></textarea>
-              </div>
-              <div class="form-group full-width form-actions">
-                <button type="submit" class="primary-btn">Publish ride</button>
-                <p id="rideMessage" class="message-text"></p>
-              </div>
-            </form>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="myRides">
-          <div class="panel fade-up">
-            <div class="panel-head">
-              <h3>My rides</h3>
-              <p>Upcoming and completed rides.</p>
-            </div>
-            <div id="ridesContainer" class="card-list"></div>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="bookingRequests">
-          <div class="panel fade-up">
-            <div class="panel-head">
-              <h3>Booking requests</h3>
-              <p>Accept or reject passenger requests.</p>
-            </div>
-            <div id="requestsContainer" class="card-list"></div>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="vehicles">
-          <div class="two-col-layout fade-up">
-            <div class="panel">
-              <div class="panel-head"><h3>Vehicle summary</h3></div>
-              <div class="info-card big-info">
-                <h4>Honda City 1.3</h4>
-                <p><strong>Registration:</strong> GRW-2314</p>
-                <p><strong>Color:</strong> White</p>
-                <p><strong>Seats:</strong> 4</p>
-                <p><strong>Fuel type:</strong> Petrol</p>
-                <p><strong>Fuel efficiency:</strong> 14 km/L</p>
-                <p><strong>AC:</strong> Yes</p>
-              </div>
-            </div>
-            <div class="panel">
-              <div class="panel-head"><h3>Vehicle comfort details</h3></div>
-              <ul class="feature-list">
-                <li>Seat belts available for all passengers</li>
-                <li>Air conditioning enabled</li>
-                <li>Small luggage space available</li>
-                <li>Clean and smoke-free interior</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="verification">
-          <div class="two-col-layout fade-up">
-            <div class="panel">
-              <div class="panel-head"><h3>Account verification</h3></div>
-              <div class="status-box pending">
-                <h4>Pending review</h4>
-                <p>Your CNIC, driving licence and vehicle documents have been submitted. Admin review is in progress.</p>
-              </div>
-            </div>
-            <div class="panel">
-              <div class="panel-head"><h3>Uploaded documents</h3></div>
-              <ul class="list-box">
-                <li>CNIC Front - Uploaded</li>
-                <li>CNIC Back - Uploaded</li>
-                <li>Driving Licence - Uploaded</li>
-                <li>Vehicle Registration - Uploaded</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="greenImpact">
-          <div class="stats-grid fade-up">
-            <div class="stat-card"><h3>CO₂ saved</h3><p>62 kg</p><span>By ride sharing</span></div>
-            <div class="stat-card"><h3>Fuel saved</h3><p>31 L</p><span>Compared to solo rides</span></div>
-            <div class="stat-card"><h3>Cars reduced</h3><p>18</p><span>Trips combined</span></div>
-            <div class="stat-card"><h3>Green score</h3><p>91</p><span>Driver eco performance</span></div>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="saveMore">
-          <div class="two-col-layout fade-up">
-            <div class="panel">
-              <div class="panel-head"><h3>Expense summary</h3></div>
-              <ul class="list-box">
-                <li>Fuel expense this week: Rs. 3,200</li>
-                <li>Toll expense this week: Rs. 450</li>
-                <li>Passenger contribution: Rs. 5,600</li>
-                <li>Net savings: Rs. 1,950</li>
-              </ul>
-            </div>
-            <div class="panel">
-              <div class="panel-head"><h3>Fare help</h3></div>
-              <p class="paragraph">Use fare per seat based on route length, fuel use and toll costs so your passengers see clear and fair pricing.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="ecoRewards">
-          <div class="two-col-layout fade-up">
-            <div class="panel">
-              <div class="panel-head"><h3>Rewards overview</h3></div>
-              <div class="info-card big-info">
-                <h4>1,280 Eco Points</h4>
-                <p>Badges earned: Green Starter, Ride Hero, Campus Connector</p>
-                <p>Next badge unlock: 1,500 points</p>
-              </div>
-            </div>
-            <div class="panel">
-              <div class="panel-head"><h3>Leaderboard</h3></div>
-              <ol class="rank-list">
-                <li>Ali - 1,620 points</li>
-                <li>You - 1,280 points</li>
-                <li>Hamza - 1,150 points</li>
-              </ol>
-            </div>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="commutePlanner">
-          <div class="panel fade-up">
-            <div class="panel-head"><h3>Recurring ride plans</h3></div>
-            <div class="card-list">
-              <div class="simple-card">
-                <h4>Morning campus route</h4>
-                <p>Satellite Town → GIFT University</p>
-                <span>Mon to Fri · 8:00 AM</span>
-              </div>
-              <div class="simple-card">
-                <h4>Return route</h4>
-                <p>GIFT University → Model Town</p>
-                <span>Mon to Fri · 3:30 PM</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="safeTravel">
-          <div class="two-col-layout fade-up">
-            <div class="panel">
-              <div class="panel-head"><h3>Pickup PIN</h3></div>
-              <div class="pin-box">6342</div>
-              <p class="paragraph">Ask the passenger to confirm this pickup PIN before the trip starts.</p>
-            </div>
-            <div class="panel">
-              <div class="panel-head"><h3>Emergency details</h3></div>
-              <ul class="list-box">
-                <li>Emergency contact: Brother - 0300 1234567</li>
-                <li>Vehicle assistance: Demo service line</li>
-                <li>Safety note: Share live route with trusted contact</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="connect">
-          <div class="two-col-layout fade-up">
-            <div class="panel">
-              <div class="panel-head"><h3>Messages</h3></div>
-              <ul class="list-box">
-                <li>Sarah: Please wait 5 minutes at the gate.</li>
-                <li>Usman: Is there space for one extra bag?</li>
-                <li>Campus Group: Tomorrow's route demand is high.</li>
-              </ul>
-            </div>
-            <div class="panel">
-              <div class="panel-head"><h3>Private groups</h3></div>
-              <ul class="list-box">
-                <li>GIFT University Riders</li>
-                <li>Model Town Commuters</li>
-                <li>Daily Campus Drivers</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section class="dashboard-section" id="profile">
-          <div class="panel fade-up">
-            <div class="panel-head"><h3>Profile details</h3></div>
-            <form class="form-grid">
-              <div class="form-group">
-                <label>Full name</label>
-                <input type="text" value="Demo Driver">
-              </div>
-              <div class="form-group">
-                <label>Email</label>
-                <input type="email" value="driver@example.com">
-              </div>
-              <div class="form-group">
-                <label>Mobile</label>
-                <input type="text" value="03001234567">
-              </div>
-              <div class="form-group">
-                <label>City</label>
-                <input type="text" value="Gujranwala">
-              </div>
-              <div class="form-group full-width form-actions">
-                <button type="button" class="primary-btn">Save changes</button>
-              </div>
-            </form>
-          </div>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <script src="driver-dashboard.js?v=7"></script>
+</div><div class="panel rr-chart"><div class="section-heading"><h2>Ride activity trends</h2><span class="rr-period">By status</span></div><p class="rr-chart-sub">Status of your published sample rides</p><div class="premium-chart-body"><div class="premium-chart-total"><strong id="rr-chart-total">0</strong><p>Sample records</p><span>Current session</span></div><div class="premium-chart-area"><div aria-label="Status counts" class="rr-bars" id="rr-chart-bars" role="group"></div></div></div></div><div class="panel premium-recent"><div class="section-heading"><div><h2>Recent ride activity</h2><p class="rr-chart-sub">Your latest published rides</p></div><button class="text-button" data-go="myRides">View all →</button></div><div class="table-wrap" id="premium-recent"></div></div></div><div class="premium-aside"><button class="premium-summary summary-dark" data-go="myRides"><span class="summary-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M8 3v6 M16 3v6 M4 11h16"></path></svg></span><span class="summary-copy"><strong><span id="premium-summary-0">0</span> Upcoming rides</strong><small>In your published schedule</small></span><span aria-hidden="true" class="summary-arrow">→</span></button><button class="premium-summary summary-light" data-go="bookingRequests"><span class="summary-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-3a7 7 0 0 1 14 0v3 M17 4a4 4 0 0 1 0 8 M19 15a5 5 0 0 1 3 5"></path></svg></span><span class="summary-copy"><strong><span id="premium-summary-1">0</span> Pending requests</strong><small>Awaiting your decision</small></span><span aria-hidden="true" class="summary-arrow">→</span></button><div class="rr-feature"><h2>Publish a ride &amp; share your trip</h2><p hidden="" id="welcome-text"></p><button class="rr-feature-btn" data-go="publishRide">Publish a ride <span aria-hidden="true">→</span></button><svg aria-hidden="true" class="premium-car" viewBox="0 0 230 106"><ellipse cx="124" cy="89" fill="#062e20" opacity=".4" rx="97" ry="8"></ellipse><path d="M26 65l15-8 19-25q6-8 18-9h65q12 0 20 9l23 25 19 7q8 3 9 12v7H18V75q0-7 8-10z" fill="#f2f4ed" stroke="#b5c1b6" stroke-width="1.5"></path><path d="M62 37q5-8 16-9h27v27H48z M111 28h30q10 1 15 8l19 19h-64z" fill="#294b42"></path><path d="M28 66h24l-4 7H25z M188 66h20v8h-24z" fill="#e7bf58"></path><path d="M75 59h25 M119 59h23" stroke="#8b9c8e" stroke-linecap="round" stroke-width="2.5"></path><path d="M20 82h191" stroke="#5f7668" stroke-width="3"></path><g fill="#202a27"><circle cx="57" cy="83" r="15"></circle><circle cx="173" cy="83" r="15"></circle></g><g fill="#bfcac3" stroke="#f4f5ef" stroke-width="2"><circle cx="57" cy="83" r="7"></circle><circle cx="173" cy="83" r="7"></circle></g></svg></div><div class="panel premium-insights"><h2>Driver insights</h2><div class="premium-insight"><span class="insight-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M8 3v6 M16 3v6 M4 11h16"></path></svg></span><div class="insight-copy"><h3>Upcoming schedule</h3><div class="insight-content" id="premium-todayScheduleList"></div><button class="text-button" data-go="myRides">View details →</button></div></div><div class="premium-insight"><span class="insight-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-3a7 7 0 0 1 14 0v3 M17 4a4 4 0 0 1 0 8 M19 15a5 5 0 0 1 3 5"></path></svg></span><div class="insight-copy"><h3>Latest updates</h3><div class="insight-content" id="premium-updatesList"></div><button class="text-button" data-go="bookingRequests">View details →</button></div></div><div class="premium-insight"><span class="insight-icon"><svg aria-hidden="true" class="rr-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-4 7-8 9-4-2-8-5-8-9V7z M8 12l3 3 5-5"></path></svg></span><div class="insight-copy"><h3>Vehicle verification</h3><div class="insight-content" id="premium-rr-impact"></div><button class="text-button" data-go="verification">View details →</button></div></div></div></div></div><details class="panel premium-more"><summary>More overview details</summary><div class="premium-detail-grid"><div><h3>Upcoming schedule</h3><ul class="list-box" id="todayScheduleList"></ul></div><div><h3>Latest updates</h3><ul class="list-box" id="updatesList"></ul></div></div></details><span hidden="" id="statRating">0</span></section>
+<section class="dashboard-section" id="publishRide">
+<div class="panel fade-up">
+<div class="panel-head">
+<h3>Publish a ride</h3>
+<p>Create a new trip offer for passengers.</p>
+</div>
+<form class="form-grid" id="rideForm">
+<div class="form-group">
+<label for="from">Leaving from</label>
+<input id="from" placeholder="e.g. Satellite Town" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="to">Going to</label>
+<input id="to" placeholder="e.g. GIFT University" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="rideDate">Date</label>
+<input id="rideDate" required="" type="date"/>
+</div>
+<div class="form-group">
+<label for="rideTime">Time</label>
+<input id="rideTime" required="" type="time"/>
+</div>
+<div class="form-group">
+<label for="seatCount">Available seats</label>
+<select id="seatCount" required="">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+</select>
+</div>
+<div class="form-group">
+<label for="fare">Fare per seat (Rs.)</label>
+<input id="fare" min="50" placeholder="150" required="" type="number"/>
+</div>
+<div class="form-group full-width">
+<label for="notes">Ride notes</label>
+<textarea id="notes" placeholder="Pickup point, women-only, luggage info, etc." rows="4"></textarea>
+</div>
+<div class="form-group full-width form-actions">
+<button class="primary-btn" type="submit">Publish ride</button>
+<p class="message-text" id="rideMessage"></p>
+</div>
+</form>
+</div>
+</section>
+<section class="dashboard-section" id="myRides">
+<div class="panel fade-up">
+<div class="panel-head">
+<h3>My rides</h3>
+<p>Upcoming and completed rides.</p>
+</div>
+<div class="card-list" id="ridesContainer"></div>
+</div>
+</section>
+<section class="dashboard-section" id="bookingRequests">
+<div class="panel fade-up">
+<div class="panel-head">
+<h3>Booking requests</h3>
+<p>Accept or reject passenger requests.</p>
+</div>
+<div class="card-list" id="requestsContainer"></div>
+</div>
+</section>
+<section class="dashboard-section" id="vehicles">
+<div class="two-col-layout fade-up">
+<div class="panel">
+<div class="panel-head"><h3>Vehicle summary</h3></div>
+<div class="info-card big-info">
+<h4>Honda City 1.3</h4>
+<p><strong>Registration:</strong> GRW-2314</p>
+<p><strong>Color:</strong> White</p>
+<p><strong>Seats:</strong> 4</p>
+<p><strong>Fuel type:</strong> Petrol</p>
+<p><strong>Fuel efficiency:</strong> 14 km/L</p>
+<p><strong>AC:</strong> Yes</p>
+</div>
+</div>
+<div class="panel">
+<div class="panel-head"><h3>Vehicle comfort details</h3></div>
+<ul class="feature-list">
+<li>Seat belts available for all passengers</li>
+<li>Air conditioning enabled</li>
+<li>Small luggage space available</li>
+<li>Clean and smoke-free interior</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="verification">
+<div class="two-col-layout fade-up">
+<div class="panel">
+<div class="panel-head"><h3>Account verification</h3></div>
+<div class="status-box pending">
+<h4>Pending review</h4>
+<p>Sample document review is pending. No actual documents have been uploaded.</p>
+</div>
+</div>
+<div class="panel">
+<div class="panel-head"><h3>Uploaded documents</h3></div>
+<ul class="list-box">
+<li>CNIC Front - Sample record</li>
+<li>CNIC Back - Sample record</li>
+<li>Driving Licence - Sample record</li>
+<li>Vehicle Registration - Sample record</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="greenImpact">
+<div class="stats-grid fade-up">
+<div class="stat-card"><h3>CO₂ saved</h3><p>62 kg</p><span>By ride sharing</span></div>
+<div class="stat-card"><h3>Fuel saved</h3><p>31 L</p><span>Compared to solo rides</span></div>
+<div class="stat-card"><h3>Cars reduced</h3><p>18</p><span>Trips combined</span></div>
+<div class="stat-card"><h3>Green score</h3><p>91</p><span>Driver eco performance</span></div>
+</div>
+</section>
+<section class="dashboard-section" id="saveMore">
+<div class="two-col-layout fade-up">
+<div class="panel">
+<div class="panel-head"><h3>Expense summary</h3></div>
+<ul class="list-box">
+<li>Fuel expense this week: Rs. 3,200</li>
+<li>Toll expense this week: Rs. 450</li>
+<li>Passenger contribution: Rs. 5,600</li>
+<li>Net savings: Rs. 1,950</li>
+</ul>
+</div>
+<div class="panel">
+<div class="panel-head"><h3>Fare help</h3></div>
+<p class="paragraph">Use fare per seat based on route length, fuel use and toll costs so your passengers see clear and fair pricing.</p>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="ecoRewards">
+<div class="two-col-layout fade-up">
+<div class="panel">
+<div class="panel-head"><h3>Rewards overview</h3></div>
+<div class="info-card big-info">
+<h4>1,280 Eco Points</h4>
+<p>Badges earned: Green Starter, Ride Hero, Campus Connector</p>
+<p>Next badge unlock: 1,500 points</p>
+</div>
+</div>
+<div class="panel">
+<div class="panel-head"><h3>Leaderboard</h3></div>
+<ol class="rank-list">
+<li>Ali - 1,620 points</li>
+<li>You - 1,280 points</li>
+<li>Hamza - 1,150 points</li>
+</ol>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="commutePlanner">
+<div class="panel fade-up">
+<div class="panel-head"><h3>Recurring ride plans</h3></div>
+<div class="card-list">
+<div class="simple-card">
+<h4>Morning campus route</h4>
+<p>Satellite Town → GIFT University</p>
+<span>Mon to Fri · 8:00 AM</span>
+</div>
+<div class="simple-card">
+<h4>Return route</h4>
+<p>GIFT University → Model Town</p>
+<span>Mon to Fri · 3:30 PM</span>
+</div>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="safeTravel">
+<div class="two-col-layout fade-up">
+<div class="panel">
+<div class="panel-head"><h3>Pickup PIN</h3></div>
+<div class="pin-box">6342</div>
+<p class="paragraph">Ask the passenger to confirm this pickup PIN before the trip starts.</p>
+</div>
+<div class="panel">
+<div class="panel-head"><h3>Emergency details</h3></div>
+<ul class="list-box">
+<li>Emergency contact: Brother - 0300 1234567</li>
+<li>Vehicle assistance: not connected</li>
+<li>Safety note: Share live route with trusted contact</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="connect">
+<div class="two-col-layout fade-up">
+<div class="panel">
+<div class="panel-head"><h3>Messages</h3></div>
+<ul class="list-box">
+<li>Sarah: Please wait 5 minutes at the gate.</li>
+<li>Usman: Is there space for one extra bag?</li>
+<li>Campus Group: Tomorrow's route demand is high.</li>
+</ul>
+</div>
+<div class="panel">
+<div class="panel-head"><h3>Private groups</h3></div>
+<ul class="list-box">
+<li>GIFT University Riders</li>
+<li>Model Town Commuters</li>
+<li>Daily Campus Drivers</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="profile">
+<div class="panel fade-up">
+<div class="panel-head"><h3>Profile details</h3></div>
+<form class="form-grid">
+<div class="form-group">
+<label>Full name</label>
+<input type="text" value="Driver"/>
+</div>
+<div class="form-group">
+<label>Email</label>
+<input type="email" value="driver@example.com"/>
+</div>
+<div class="form-group">
+<label>Mobile</label>
+<input type="text" value="03001234567"/>
+</div>
+<div class="form-group">
+<label>City</label>
+<input type="text" value="Gujranwala"/>
+</div>
+<div class="form-group full-width form-actions">
+<button class="primary-btn" type="button">Save changes</button>
+</div>
+</form>
+</div>
+</section>
+</main>
+</div>
+</div>
 </body>
 </html>

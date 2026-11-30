@@ -103,12 +103,12 @@ h1 { margin: 8px 0; font-size: clamp(24px, 4vw, 32px); line-height: 1.2; letter-
 .success-panel h2 { font-size: 21px; margin-top: 0; }
 .success-panel p { font-size: 14px; line-height: 1.6; }
 
-/* Demo account information and navigation */
+/* Sample account information and navigation */
 .portal-note { background: #eef3e9; border-radius: 8px; padding: 12px; text-align: center; font-size: 12px; color: #52625c; line-height: 1.5; margin: 20px 0; }
-.demo-info { border-top: 1px solid #dedfd4; padding-top: 15px; color: #52625c; font-size: 12px; line-height: 1.6; }
-.demo-info summary { cursor: pointer; color: #07552c; font-weight: 700; }
-.demo-button { background: #e4f0e5; color: #07552c; border: 1px solid #c4d9c9; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
-.demo-button:hover { background: #d4e8d8; }
+.sample-info { border-top: 1px solid #dedfd4; padding-top: 15px; color: #52625c; font-size: 12px; line-height: 1.6; }
+.sample-info summary { cursor: pointer; color: #07552c; font-weight: 700; }
+.sample-button { background: #e4f0e5; color: #07552c; border: 1px solid #c4d9c9; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+.sample-button:hover { background: #d4e8d8; }
 .bottom-link { display: block; margin-top: 22px; font-size: 13px; text-align: center; font-weight: 700; }
 .copyright { text-align: center; color: #68756c; font-size: 12px; margin-top: 24px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #08784c; outline-offset: 3px; }

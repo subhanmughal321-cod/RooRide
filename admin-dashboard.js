@@ -1,6 +1,6 @@
-// RooRide admin demonstration. All records are fictional.
+// RooRide administrator interface. All records are fictional.
 // This session check is for navigation only, NOT real security.
-if (sessionStorage.getItem("roorideAdminDemo") !== "yes") {
+if (sessionStorage.getItem("roorideAdminSession") !== "yes") {
     window.location.replace("admin-login.html");
 }
 
@@ -91,7 +91,7 @@ function actions(...buttons) {
     return wrap;
 }
 function notify(text) {
-    byId("notice").textContent = text + " (demo)";
+    byId("notice").textContent = text + " (local)";
     byId("notice").hidden = false;
 }
 function recordDecision(id, decision, reason) {
@@ -140,8 +140,17 @@ function impact(list) {
     return {co2:co2.toFixed(1), fuel:fuel.toFixed(1), trips};
 }
 function overview() {
-    cards(byId("stats"), [["Total riders", users.filter(u => u.role === "Rider").length], ["Total drivers", drivers.length], ["Total rides", rides.length], ["Pending driver approvals", drivers.filter(d => d.status === "Pending").length]], "stat");
+    renderDashboardChart(["Published", "Completed", "Cancelled"].map(status => [status, rides.filter(r => r.status === status).length]));
+    cards(byId("stats"), [["Total rides", rides.length], ["Total users", users.length], ["Verified drivers", drivers.filter(d => d.status === "Verified").length]], "stat");
+    premiumMetricIcons("stats",["car","users","shield"]);
+    ["rides","users","verification"].forEach((page,i)=>{const card=byId("stats").children[i];const b=action("→",()=>openPage(page));b.className="metric-arrow";b.setAttribute("aria-label","View "+page);card.append(b);});
+    premiumText('premium-summary-0',drivers.filter(d=>d.status==='Pending').length);
+    premiumText('premium-summary-1',users.filter(u=>u.status==='Active').length);
+    premiumText('premium-rr-insight-rides',rides.filter(r=>r.status==='Completed').length+' completed rides · '+bookings.length+' bookings.');
+    premiumText('premium-recentDrivers',drivers.filter(d=>d.status==='Pending').length+' driver applications awaiting review.');
+    premiumTable(['Ride','Route','Date','Seats filled','Status'],rides.slice().reverse().slice(0,4).map(r=>[r.id,r.route,r.date,r.occupied+' / '+r.seats,r.status]));
     const result = impact(rides);
+    premiumText("premium-impactStats",result.co2+" kg estimated CO₂ avoided · "+result.fuel+" L fuel saved.");
     cards(byId("impactStats"), [["Estimated CO₂ avoided", result.co2 + " kg"], ["Estimated fuel saved", result.fuel + " L"], ["Potential car trips avoided", result.trips]], "impact-item");
     table(byId("recentDrivers"), ["Driver", "Vehicle", "Status", "Action"], drivers.map(d => [d.name,d.vehicle,status(d.status),action("Review", () => openPage("verification"))]));
 }
@@ -153,7 +162,7 @@ function render() {
     byId("filters").hidden = ["green", "rewards", "reports"].includes(page);
     byId("sectionTitle").textContent = titles[page];
     if (page === "users") {
-        description("Search accounts and demonstrate activation or suspension. No real accounts are affected.");
+        description("Search accounts and manage local account status. No real accounts are affected.");
         showRecords(["ID","Name","Role","Status","Action"], filter(users).map(u => [u.id,u.name,u.role,status(u.status),action(u.status === "Active" ? "Suspend" : "Activate", () => change(u,"status",u.status === "Active" ? "Suspended" : "Active",true),u.status === "Active")]));
     } else if (page === "drivers") {
         description("Review driver and vehicle records. Verification uses the separate Verification section.");
@@ -166,7 +175,7 @@ function render() {
         description("Monitor ride routes, schedules and passenger capacity. Cancelling an upcoming ride also cancels its confirmed bookings.");
         showRecords(["ID","Route","Date / time","Driver","Seats booked","Schedule","Status","Action"], filter(rides).map(r => [r.id,r.route,r.date+" "+r.time,name(r.driver),r.occupied+" / "+r.seats,r.recurring,status(r.status),r.status === "Published" ? action("Cancel ride",()=>cancelRide(r),true) : "—"]));
     } else if (page === "bookings") {
-        description("Review reservations, fare contributions and payment methods. Cancel a confirmed demo booking to release its seat.");
+        description("Review reservations, fare contributions and payment methods. Cancel a confirmed sample booking to release its seat.");
         showRecords(["ID","Ride","Passenger","Fare","Payment","Status","Action"], filter(bookings).map(b => [b.id,b.ride,name(b.rider),"Rs. "+b.fare,b.payment,status(b.status),b.status === "Confirmed" ? action("Cancel booking",()=>cancelBooking(b),true) : "—"]));
     } else if (page === "campus") {
         description("Review student membership requests using fictional university records.");
@@ -177,7 +186,7 @@ function render() {
         showRecords(["Metric","Estimate"], [["CO₂ avoided",total.co2+" kg"],["Fuel saved",total.fuel+" L"],["Potential car trips avoided",total.trips]]);
         byId("extra").append(element("p","Actual savings depend on alternative travel modes, vehicle efficiency and pickup detours."));
     } else if (page === "rewards") {
-        description("Demo rule: 10 eco points per passenger's completed booking. Points are calculated once per unique completed booking.");
+        description("Reward rule: 10 eco points per passenger's completed booking. Points are calculated once per unique completed booking.");
         showRecords(["Passenger","Completed bookings","Eco points","Achievement"], users.filter(u=>u.role === "Rider").map(u => {
             const count = new Set(bookings.filter(b=>b.rider===u.id && b.status==="Completed").map(b=>b.id)).size;
             return [u.name,count,count*10,count>=1?"Green Starter":"—"];
@@ -246,17 +255,21 @@ function openPage(next) {
     page=next; byId("search").value=""; byId("notice").hidden=true;
     byId("overview").hidden=page!=="overview";
     byId("management").hidden=page==="overview";
-    byId("pageTitle").replaceChildren(document.createTextNode(titles[page]),element("span","."));
+    byId("pageTitle").replaceChildren(document.createTextNode(page === "overview" ? "Hello, Admin" : titles[page]),element("span","."));
     for (const button of document.querySelectorAll(".nav-button")) {
         button.classList.toggle("active",button.dataset.page===page);
         if (button.dataset.page===page) button.setAttribute("aria-current","page");
         else button.removeAttribute("aria-current");
     }
     render();
+    document.getElementById("admin-sidebar").classList.remove("open");
+    document.getElementById("admin-menu").setAttribute("aria-expanded", "false");
     animatePage();
 }
 for (const button of document.querySelectorAll(".nav-button")) button.addEventListener("click",()=>openPage(button.dataset.page));
 for (const button of document.querySelectorAll("[data-go]")) button.addEventListener("click",()=>openPage(button.dataset.go));
 byId("search").addEventListener("input",render);
-byId("logout").addEventListener("click",()=>{sessionStorage.removeItem("roorideAdminDemo");window.location.href="admin-login.html";});
+byId("logout").addEventListener("click",()=>{sessionStorage.removeItem("roorideAdminSession");window.location.href="admin-login.html";});
 openPage("overview");
+
+document.getElementById("admin-menu").addEventListener("click", function(){const open=document.getElementById("admin-sidebar").classList.toggle("open");this.setAttribute("aria-expanded",String(open));});

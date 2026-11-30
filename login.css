@@ -235,7 +235,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     color: #52625c;
 }
 
-.demo-info {
+.sample-info {
     border-top: 1px solid #d9d9cb;
     padding-top: 15px;
     color: #52625c;
@@ -243,19 +243,19 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     line-height: 1.6;
 }
 
-.demo-info summary {
+.sample-info summary {
     cursor: pointer;
     font-weight: 700;
     color: #07552c;
 }
 
-.demo-accounts {
+.sample-accounts {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
 }
 
-.demo-button {
+.sample-button {
     padding: 9px 14px;
     border: 1px solid #07552c;
     border-radius: 7px;
@@ -265,7 +265,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     font-weight: 600;
 }
 
-.demo-button:hover {
+.sample-button:hover {
     background: #e8f5ed;
 }
 

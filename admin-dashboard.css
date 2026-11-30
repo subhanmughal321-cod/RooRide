@@ -29,7 +29,7 @@ main { padding: 25px 32px; max-width: 1440px; width: 100%; margin: 0 auto; min-w
 h1 { font-size: 33px; letter-spacing: -1.3px; margin: 0; }
 h1 span { color: var(--yellow); }
 h2 { font-size: 17px; margin: 0; letter-spacing: -.35px; }
-.demo-label { font-size: 10px; font-weight: 700; color: #765100; border: 1px solid #e4c77a; background: #fff1c8; border-radius: 5px; padding: 6px 9px; white-space: nowrap; }
+.sample-label { font-size: 10px; font-weight: 700; color: #765100; border: 1px solid #e4c77a; background: #fff1c8; border-radius: 5px; padding: 6px 9px; white-space: nowrap; }
 .welcome { display: flex; align-items: center; justify-content: space-between; gap: 18px; background: #eeeed9; border: 1px solid #e3e4ce; border-radius: 15px; padding: 15px 25px; min-height: 170px; }
 .welcome h2 { font-size: clamp(23px, 2.4vw, 33px); line-height: 1.18; letter-spacing: -1px; }
 .welcome p:not(.eyebrow) { color: var(--muted); line-height: 1.65; margin: 8px 0 0; max-width: 360px; }

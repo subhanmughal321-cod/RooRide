@@ -80,6 +80,10 @@ function switchSection(sectionId) {
   });
 
   sidebar.classList.remove('show');
+  const active = document.querySelector(".nav-item.active");
+  document.getElementById("driver-page-title").textContent = sectionId === "overview" ? "Hello, Driver" : active.textContent.trim();
+  navItems.forEach(item => { if(item===active) item.setAttribute("aria-current","page"); else item.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
 }
 
 navItems.forEach((item) => {
@@ -94,10 +98,26 @@ menuOpen.addEventListener('click', () => sidebar.classList.add('show'));
 menuClose.addEventListener('click', () => sidebar.classList.remove('show'));
 quickRideBtn.addEventListener('click', () => switchSection('publishRide'));
 
+function renderOverviewMetrics() {
+  document.getElementById("statRides").textContent = rides.length;
+  document.getElementById("statEarnings").textContent = rides.filter(r => r.status === "Upcoming").length;
+  document.getElementById("statPassengers").textContent = rides.filter(r => r.status === "Completed").length;
+  document.getElementById("statRating").textContent = bookingRequests.length;
+  premiumText('premium-summary-0',rides.filter(r=>r.status==='Upcoming').length);
+  premiumText('premium-summary-1',bookingRequests.length);
+  const next=rides.find(r=>r.status==='Upcoming');
+  premiumText('premium-todayScheduleList',next?next.from+' → '+next.to+' · '+next.date+' '+next.time:'No scheduled ride.');
+  premiumText('premium-updatesList',updates[0]||'No updates.');
+  premiumText('premium-rr-impact','Sample verification is pending. Review your documents.');
+  premiumTable(['Ride','Route','Date','Fare / seat','Status'],rides.slice(0,4).map(r=>['RR-'+r.id,r.from+' → '+r.to,r.date,'Rs. '+r.fare,r.status]));
+  renderDashboardChart(["Upcoming", "Completed", "Cancelled"].map(status => [status, rides.filter(r => r.status === status).length]));
+}
+function escapeText(value) { const el=document.createElement("div"); el.textContent=String(value);return el.innerHTML; }
 function renderTodaySchedule() {
-  const todayList = rides.slice(0, 2).map((ride) => `
+  renderOverviewMetrics();
+  const todayList = rides.filter(ride => ride.status === "Upcoming").slice(0, 2).map((ride) => `
     <li>
-      <strong>${ride.time}</strong> — ${ride.from} → ${ride.to}<br>
+      <strong>${ride.date} · ${ride.time}</strong> — ${escapeText(ride.from)} → ${escapeText(ride.to)}<br>
       <span>${ride.seats} seats · Rs. ${ride.fare} per seat · ${ride.status}</span>
     </li>
   `).join('');
@@ -106,13 +126,13 @@ function renderTodaySchedule() {
 }
 
 function renderUpdates() {
-  updatesList.innerHTML = updates.map((update) => `<li>${update}</li>`).join('');
+  updatesList.innerHTML = updates.map((update) => `<li>${escapeText(update)}</li>`).join('');
 }
 
 function renderRides() {
   ridesContainer.innerHTML = rides.map((ride) => `
     <div class="simple-card fade-up">
-      <h4>${ride.from} → ${ride.to}</h4>
+      <h4>${escapeText(ride.from)} → ${escapeText(ride.to)}</h4>
       <p><strong>Date:</strong> ${ride.date}</p>
       <p><strong>Time:</strong> ${ride.time}</p>
       <p><strong>Seats:</strong> ${ride.seats}</p>
@@ -123,6 +143,7 @@ function renderRides() {
 }
 
 function renderRequests() {
+  renderOverviewMetrics();
   if (bookingRequests.length === 0) {
     requestsContainer.innerHTML = '<div class="simple-card"><h4>No pending requests</h4><p>All requests have been handled.</p></div>';
     return;
@@ -169,7 +190,7 @@ rideForm.addEventListener('submit', function (event) {
   };
 
   rides.unshift(newRide);
-  rideMessage.textContent = 'Ride published successfully in demo mode.';
+  rideMessage.textContent = 'Ride saved locally. Not published online.';
   updates.unshift(`New ride published: ${newRide.from} → ${newRide.to}.`);
 
   rideForm.reset();

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <title>Create your driver account | RooRide</title>
-  <link rel="stylesheet" href="driver-signup.css?v=6">
+  <link rel="stylesheet" href="driver-signup.css?v=8">
 </head>
 <body>
   <header class="signup-header">
@@ -28,8 +28,8 @@
         <img src="driver-illustration.png" alt="" width="1536" height="1024">
       </div>
     </section>
-    <!-- Frontend only. Enable the submit button and connect a secure backend when ready. -->
-    <form id="signup-form" method="post" enctype="multipart/form-data">
+    <!-- Local form only. JavaScript prevents network submission. -->
+    <form id="signup-form" method="post" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="role" value="driver">
       <section class="form-section">
         <h2>Personal details</h2>
@@ -295,17 +295,12 @@
         </label>
       </section>
       <div class="form-footer">
-        <button class="create-button" type="submit">Create driver account →</button>
+        <button class="create-button" type="submit" disabled>Create driver account →</button>
         <p class="submit-note" id="submit-message" role="status" aria-live="polite"></p>
         <p class="login-link">Already have an account? <a href="login.html">Log in</a></p>
       </div>
     </form>
   </main>
-  <script>
-    document.getElementById("signup-form").addEventListener("submit", function(event) {
-      event.preventDefault();
-      document.getElementById("submit-message").textContent = "Submitted successfully! (Demo only)";
-    });
-  </script>
+  <script src="driver-signup.js?v=8"></script>
 </body>
 </html>

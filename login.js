@@ -1,4 +1,4 @@
-// Sample accounts for FRONTEND DEMO ONLY.
+// Sample accounts for local frontend testing only.
 // In the real system, the backend will check a hashed password and account role.
 const users = [
     { email: "rider@example.com", password: "RooRide123", role: "Rider" },
@@ -65,8 +65,8 @@ form.addEventListener("submit", function (event) {
     }
 });
 
-// Demo buttons fill the form; the user still clicks Log in.
-function fillDemo(index) {
+// Sample account buttons fill the form; the user still clicks Log in.
+function fillSample(index) {
     if (!successPanel.hidden) return;
     email.value = users[index].email;
     password.value = users[index].password;
@@ -74,12 +74,12 @@ function fillDemo(index) {
     document.getElementById("loginButton").focus();
 }
 
-document.getElementById("riderDemo").addEventListener("click", function () {
-    fillDemo(0);
+document.getElementById("riderSample").addEventListener("click", function () {
+    fillSample(0);
 });
 
-document.getElementById("driverDemo").addEventListener("click", function () {
-    fillDemo(1);
+document.getElementById("driverSample").addEventListener("click", function () {
+    fillSample(1);
 });
 
 // Return to the login form.
@@ -90,5 +90,5 @@ document.getElementById("logoutButton").addEventListener("click", function () {
     email.focus();
 });
 
-// Enable only after the demo submit handler is ready.
+// Enable only after the submit handler is ready.
 document.getElementById("loginButton").disabled = false;

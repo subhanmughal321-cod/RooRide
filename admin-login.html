@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="admin-login.css">
-    <script src="admin-login.js" defer></script>
+    <link rel="stylesheet" href="admin-login.css?v=8">
+    <script src="admin-login.js?v=8" defer></script>
 </head>
 <body>
     <!-- Header and logo -->
@@ -49,23 +49,23 @@
                 </div>
                 <button id="loginButton" class="primary-button" type="submit" disabled>Log in as administrator <span aria-hidden="true">→</span></button>
                 <p id="message" class="message" role="status" aria-live="polite"></p>
-                <noscript>Enable JavaScript to use the demo login.</noscript>
+                <noscript>Enable JavaScript to use the login form.</noscript>
             </form>
 
-            <!-- Shown after successful demo login -->
+            <!-- Shown after successful sign-in -->
             <div class="success-panel" id="successPanel" hidden>
                 <h2>Welcome, Administrator!</h2>
-                <p>Demo login successful. Your administrator account has been identified.</p>
+                <p>Sign-in successful. Your administrator account has been identified.</p>
                 <p>The Admin Dashboard will be connected in the next development phase.</p>
                 <button class="primary-button" type="button" id="logoutButton">Log out</button>
             </div>
 
             <p class="portal-note">Intended for authorized administrators only.</p>
-            <details class="demo-info" id="demoInfo">
-                <summary>Try administrator demo</summary>
+            <details class="sample-info" id="sampleInfo">
+                <summary>Use sample administrator account</summary>
                 <p>Email: admin@example.com<br>Password: Admin123</p>
-                <button type="button" id="demoButton" class="demo-button">Fill sample credentials</button>
-                <p>Frontend demonstration only. Do not enter real credentials.</p>
+                <button type="button" id="sampleButton" class="sample-button">Fill sample credentials</button>
+                <p>Local sign-in only. Do not enter real credentials.</p>
             </details>
             <a class="bottom-link" href="login.html">← Return to Rider / Driver login</a>
         </section>

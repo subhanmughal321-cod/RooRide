@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="login.css?v=7">
-    <script src="login.js?v=7" defer></script>
+    <link rel="stylesheet" href="login.css?v=8">
+    <script src="login.js?v=8" defer></script>
 </head>
 <body>
     <main class="login-page">
@@ -53,12 +53,12 @@
                     </div>
                     <button id="loginButton" class="login-button" type="submit" disabled>Log in <span aria-hidden="true">→</span></button>
                     <p id="message" class="message" role="status" aria-live="polite"></p>
-                    <noscript>Enable JavaScript to try the demo login.</noscript>
+                    <noscript>Enable JavaScript to use the login form.</noscript>
                 </form>
 
                 <div id="successPanel" class="success-panel" hidden>
                     <h2 id="welcomeMessage"></h2>
-                    <p>Your demo login was successful. Your account type has been identified.</p>
+                    <p>Your sign-in was successful. Your account type has been identified.</p>
                     <p class="subtitle">Your dashboard will be connected in the next stage.</p>
                     <button id="logoutButton" class="login-button" type="button">Log out</button>
                 </div>
@@ -66,12 +66,12 @@
                 <p class="signup-link">New to RooRide? <a href="account-type.html">Create an account</a></p>
                 <!-- Separate administrator portal -->
                 <p class="admin-link">Are you an administrator? <a href="admin-login.html">Admin login</a></p>
-                <details class="demo-info">
-                    <summary>Try a demo account</summary>
+                <details class="sample-info">
+                    <summary>Use a sample account</summary>
                     <p>Use sample data only. No real account or database is connected.</p>
-                    <div class="demo-accounts">
-                        <button type="button" class="demo-button" id="riderDemo">Rider demo</button>
-                        <button type="button" class="demo-button" id="driverDemo">Driver demo</button>
+                    <div class="sample-accounts">
+                        <button type="button" class="sample-button" id="riderSample">Rider account</button>
+                        <button type="button" class="sample-button" id="driverSample">Driver account</button>
                     </div>
                     <p>Rider: rider@example.com<br>Driver: driver@example.com<br>Password for both: RooRide123</p>
                 </details>
