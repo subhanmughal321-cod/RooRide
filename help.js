@@ -100,7 +100,7 @@ if (supportForm) {
             showError(message, 'Please enter a message of at least 10 characters.');
             return;
         }
-        alert('Demo submission successful! Your message has not been sent to a live support team or saved.');
+        alert('Your message is ready. Online support submissions are not currently available, so your message has not been sent or saved.');
         supportForm.reset();
     });
     submit.disabled = false;
