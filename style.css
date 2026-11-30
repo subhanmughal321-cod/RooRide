@@ -1008,66 +1008,8 @@ html {
 }
 
 
-/* Scroll reveal animation */
-.popular-trips-section,
-.benefits-section,
-.services {
-    overflow-x: clip;
-}
-
-.scroll-reveal {
-    opacity: 0;
-    transition: opacity 0.8s ease, translate 0.8s ease;
-}
-
-.scroll-reveal.fade-left {
-    translate: -50px 0;
-}
-
-.scroll-reveal.fade-right {
-    translate: 50px 0;
-}
-
-.scroll-reveal.fade-up {
-    translate: 0 40px;
-}
-
-.scroll-reveal.show {
-    opacity: 1;
-    translate: 0 0;
-}
-
-.popular-trips-section .card.scroll-reveal {
-    transition: opacity 0.8s ease, translate 0.8s ease,
-                transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-@media (max-width: 768px) {
-    .scroll-reveal.fade-left {
-        translate: -20px 0;
-    }
-
-    .scroll-reveal.fade-right {
-        translate: 20px 0;
-    }
-
-    .scroll-reveal.show {
-        translate: 0 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .scroll-reveal,
-    .scroll-reveal.fade-left,
-    .scroll-reveal.fade-right,
-    .scroll-reveal.fade-up,
-    .popular-trips-section .card.scroll-reveal {
-        opacity: 1;
-        translate: none;
-        transition: none;
-    }
-}
-
+/* Keep horizontal scroll reveals inside their sections. */
+.popular-trips-section, .benefits-section, .services { overflow-x: clip; }
 
 /* Mobile layout improvement — desktop design remains unchanged */
 :root { color-scheme: light; }
@@ -1093,12 +1035,155 @@ html {
     .footermain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 30px 5%; }
     .footerlogo { grid-column: 1 / -1; }
     .footerlinks { min-width: 0; overflow-wrap: anywhere; }
-    .scroll-reveal.fade-left, .scroll-reveal.fade-right { translate: 0 25px; }
-    .scroll-reveal.show { translate: 0 0; }
 }
 @media (max-width: 360px) {
     .rideform { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .scroll-reveal, .scroll-reveal.fade-left, .scroll-reveal.fade-right { opacity: 1; translate: none; transition: none; }
+}
+
+/* Hero photograph: slow cinematic entrance and subtle mouse hover */
+@keyframes hero-photo-enter {
+  from { transform: scale(1.09); opacity: .55; }
+  to { transform: scale(1); opacity: 1; }
+}
+.mainimg > img {
+  transform-origin: center center;
+  animation: hero-photo-enter 3.5s cubic-bezier(.2,.7,.25,1) backwards;
+  transition: scale .75s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mainimg:hover > img { scale: 1.025; }
+}
+@media (max-width: 650px) {
+  /* Keep the zoom gentle on the smaller, inline hero photograph. */
+  @keyframes hero-photo-enter {
+    from { transform: scale(1.035); opacity: .55; }
+    to { transform: scale(1); opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mainimg > img { animation: none; transition: none; }
+  .mainimg > img:hover { scale: 1; }
+}
+
+/* RooRide CSS-only animations */
+/* RooRide motion system — original layout, colors and typography stay intact. */
+:root {
+    --rr-motion-ease: cubic-bezier(.22, .75, .25, 1);
+    --rr-reveal-duration: 720ms;
+    --rr-reveal-distance: 30px;
+}
+
+/* Entrance keyframes use individual transform properties so that existing
+   transforms, such as the hero underline rotation, are not overwritten. */
+@keyframes rr-enter-up {
+    from { opacity: 0; translate: 0 22px; }
+    to { opacity: 1; translate: 0 0; }
+}
+@keyframes rr-enter-down {
+    from { opacity: 0; translate: 0 -12px; }
+    to { opacity: 1; translate: 0 0; }
+}
+@keyframes rr-enter-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes rr-hero-image {
+    from { opacity: .72; scale: 1.045; }
+    to { opacity: 1; scale: 1; }
+}
+@keyframes rr-line {
+    from { opacity: 0; scale: .45 1; }
+    to { opacity: 1; scale: 1 1; }
+}
+
+/* Landing: cinematic photograph and staggered introduction. No loader or
+   artificial wait: the original hero is visible as the page opens. */
+[data-rr-page="index"] .navbar {
+    animation: rr-enter-down 500ms var(--rr-motion-ease) backwards;
+}
+[data-rr-page="index"] .imagetext h1 {
+    animation: rr-enter-up 700ms var(--rr-motion-ease) 130ms backwards;
+}
+[data-rr-page="index"] .yellowline {
+    animation: rr-line 650ms var(--rr-motion-ease) 240ms backwards;
+    transform-origin: left center;
+}
+[data-rr-page="index"] .imagetext p {
+    animation: rr-enter-up 650ms var(--rr-motion-ease) 300ms backwards;
+}
+[data-rr-page="index"] .ridebox {
+    animation: rr-enter-up 700ms var(--rr-motion-ease) 430ms backwards;
+}
+
+/* Hover micro-interactions: no layout changes, and only on hover devices. */
+@media (prefers-reduced-motion: no-preference) {
+    [data-rr-page="index"] .trip-card > img {
+        transition: scale 450ms var(--rr-motion-ease);
+    }
+    [data-rr-page="index"] .trip-card:hover > img { scale: 1.035; }
+    [data-rr-page="index"] .benefits-section .card,
+    [data-rr-page="index"] .servicebox {
+        transition: transform 240ms var(--rr-motion-ease), box-shadow 240ms ease;
+    }
+    [data-rr-page="index"] .benefits-section .card:hover,
+    [data-rr-page="index"] .servicebox:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, .10);
+    }
+    [data-rr-page="index"] .ridebutton button,
+    [data-rr-page="index"] .hero-btn,
+    [data-rr-page="index"] .nav-right a {
+        transition: translate 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+    }
+    [data-rr-page="index"] .ridebutton button:hover,
+    [data-rr-page="index"] .hero-btn:hover,
+    [data-rr-page="index"] .nav-right a:hover {
+        translate: 0 -2px;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, .12);
+    }
+    [data-rr-page="index"] .ridebutton button:active,
+    [data-rr-page="index"] .hero-btn:active,
+    [data-rr-page="index"] .nav-right a:active { translate: 0 0; }
+}
+
+[data-rr-page="index"] .ridebox:focus-within, [data-rr-page="index"] .navbar:focus-within { animation: none; }
+
+/* Native CSS scroll-driven effects. Older browsers show content normally. */
+@keyframes rr-scroll-up {
+    from { opacity: .12; translate: 0 28px; }
+    to { opacity: 1; translate: 0 0; }
+}
+@keyframes rr-scroll-left {
+    from { opacity: .12; translate: -30px 0; }
+    to { opacity: 1; translate: 0 0; }
+}
+@keyframes rr-scroll-right {
+    from { opacity: .12; translate: 30px 0; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    body[data-rr-page="index"] .popular-trips-section h2, body[data-rr-page="index"] .trip-card, body[data-rr-page="index"] .benefits-section .hero-box, body[data-rr-page="index"] .benefits-section .heading, body[data-rr-page="index"] .benefits-section .cards-container > .card, body[data-rr-page="index"] .services > h1, body[data-rr-page="index"] .servicebox, body[data-rr-page="index"] .footermain > * {
+        animation: rr-scroll-up 1ms var(--rr-motion-ease) both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 65%;
+    }
+    body[data-rr-page="index"] :is(.trip-card, .benefits-section .cards-container > .card, .footermain > *):nth-child(2n) { animation-range: entry 7% entry 80%; }
+    body[data-rr-page="index"] :is(.trip-card, .benefits-section .cards-container > .card, .footermain > *):nth-child(3n) { animation-range: entry 14% entry 90%; }
+    @media (min-width: 769px) {
+        body[data-rr-page="index"] .servicebox.fade-left { animation-name: rr-scroll-left; }
+        body[data-rr-page="index"] .servicebox.fade-right { animation-name: rr-scroll-right; }
+    }
+    :is(body[data-rr-page="index"] .popular-trips-section h2, body[data-rr-page="index"] .trip-card, body[data-rr-page="index"] .benefits-section .hero-box, body[data-rr-page="index"] .benefits-section .heading, body[data-rr-page="index"] .benefits-section .cards-container > .card, body[data-rr-page="index"] .services > h1, body[data-rr-page="index"] .servicebox, body[data-rr-page="index"] .footermain > *):focus-within { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    body[data-rr-page="index"] *, body[data-rr-page="index"] *::before, body[data-rr-page="index"] *::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+    }
 }

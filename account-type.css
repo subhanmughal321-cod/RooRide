@@ -18,7 +18,6 @@ h1 { color: #063f20; text-align: center; font-size: clamp(28px, 4vw, 48px); line
 .card-text h2 { margin: 11px 0 4px; font-size: clamp(25px, 3vw, 36px); }
 .card-text p { margin: 0; color: #52635a; font-size: 16px; }
 .card-arrow { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: white; background: #07552c; font-size: 23px; }
-@media (hover: hover) { .account-card:hover { transform: translateY(-5px); border-color: #08784c; box-shadow: 0 15px 30px #164c2b24; } }
 a:focus-visible { outline: 3px solid #08784c; outline-offset: 4px; }
 @media (max-width: 650px) {
   .page { padding: 18px 5% 30px; }
@@ -32,3 +31,44 @@ a:focus-visible { outline: 3px solid #08784c; outline-offset: 4px; }
   .card-arrow { right: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .account-card { transition: none; } }
+
+/* Account selection: entrance and hover animations (CSS only) */
+@keyframes account-enter {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.top-bar { animation: account-enter .65s ease-out backwards; }
+.step { animation: account-enter .7s ease-out .08s backwards; }
+.page h1 { animation: account-enter .9s ease-out .16s backwards; }
+.intro { animation: account-enter .8s ease-out .27s backwards; }
+@keyframes account-card-enter {
+  from { opacity: 0; top: 24px; }
+  to { opacity: 1; top: 0; }
+}
+.account-card {
+  position: relative;
+  top: 0;
+  animation: account-card-enter 1.1s cubic-bezier(.2,.75,.25,1) .35s backwards;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.account-card:nth-child(2) { animation-delay: .55s; }
+.account-card img { transform-origin: center bottom; transition: transform .55s ease; }
+.green-line { transition: width .35s ease; }
+.card-arrow { transition: transform .35s ease; }
+/* Hover works with any mouse, including hybrid touchscreen laptops. */
+  .account-card:hover, .account-card:focus-visible {
+    transform: translateY(-10px);
+    border-color: #08784c;
+    box-shadow: 0 20px 40px #164c2b30;
+  }
+  .account-card:hover img, .account-card:focus-visible img { transform: scale(1.08); }
+  .account-card:hover .green-line, .account-card:focus-visible .green-line { width: 80px; }
+  .account-card:hover .card-arrow, .account-card:focus-visible .card-arrow { transform: translate(5px, -50%) scale(1.12); }
+.account-card:focus-visible { border-color: #08784c; box-shadow: 0 15px 30px #164c2b24; }
+@media (prefers-reduced-motion: reduce) {
+  .top-bar, .step, .page h1, .intro, .account-card { animation: none; }
+  .account-card, .account-card img, .green-line, .card-arrow { transition: none; }
+  .account-card:hover, .account-card:focus-visible, .account-card:hover img, .account-card:focus-visible img { transform: none; }
+  .account-card:hover .card-arrow, .account-card:focus-visible .card-arrow { transform: translateY(-50%); }
+  .account-card:hover .green-line, .account-card:focus-visible .green-line { width: 48px; }
+}

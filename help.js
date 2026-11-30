@@ -6,20 +6,6 @@ function updateNavbar() {
 window.addEventListener('scroll', updateNavbar, { passive: true });
 updateNavbar();
 
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('rr-reveal');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.rr-card, .rr-rule-group, .rr-banner').forEach(function (item) {
-        observer.observe(item);
-    });
-}
-
 // Filter FAQs by their text and the selected topic.
 const searchInput = document.getElementById('faq-search');
 if (searchInput) {
