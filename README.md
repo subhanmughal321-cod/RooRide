@@ -81,17 +81,7 @@ RooRide is currently an academic frontend prototype with a homepage, account sel
 
 Next steps include relational database design, PHP/MySQL integration, secure authentication, shared booking records, server-side verification and system testing. Real payments, GPS tracking, document storage and production security are not implemented. Local records may reset on refresh. Please do not enter real personal information or identity documents.
 
-## 👥 Project Team
 
-| Name | Role |
-| --- | --- |
-| Subhan Yasin | Project team member |
-| Muhammad Khubaib | Project team member |
-| Jabran Malik | Project team member |
-
-**Course:** Database Systems  
-**Instructor:** Sir Zaheer Dar  
-**Institution:** GIFT University, Gujranwala, Pakistan
 
 ---
 
