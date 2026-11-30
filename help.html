@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Help Center | RooRide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="support-pages.css">
+    <script src="help.js" defer></script>
+</head>
+<body>
+    <a class="rr-skip" href="#main-content">Skip to content</a>
+    <header class="navbar">
+    <div class="nav-logo"><a href="index.html"><img src="logo.png" alt="RooRide Logo"></a></div>
+    <nav class="nav-links" aria-label="Main navigation">
+        <a href="login.html?intent=booking">Find a ride</a>
+        <a href="login.html?intent=offer">Offer a ride</a>
+        <a href="help.html" aria-current="page">Help</a>
+    </nav>
+    <div class="nav-right">
+        <div class="login"><a href="login.html">Log in</a></div>
+        <div class="signup"><a href="account-type.html">Sign up</a></div>
+    </div>
+</header>
+    <main id="main-content" class="rr-main">
+        <section class="rr-hero">
+            <div class="rr-wrap rr-hero-grid">
+                <div class="rr-hero-copy">
+                    <div class="rr-breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Help Center</span></div>
+                    <h1>How can we help you?</h1>
+                    <span class="rr-accent" aria-hidden="true"></span>
+                    <p>Find answers to common questions about using RooRide.</p>
+                    <div class="rr-search"><svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="faq-search" aria-label="Search frequently asked questions" placeholder="Search questions, e.g. booking" autocomplete="off"></div>
+                </div>
+                <img class="rr-hero-art" src="help-center.svg" alt="" width="440" height="300">
+            </div>
+        </section>
+        <section class="rr-section rr-wrap rr-help-section">
+            <div class="rr-section-heading"><p class="rr-kicker">HELP TOPICS</p><h2>What do you need help with?</h2></div>
+            <div class="rr-grid rr-grid-four" aria-label="Filter by help category"><button type="button" class="rr-category" data-category="booking" aria-pressed="false"><span class="rr-iconbox"><svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h8a4 4 0 0 1 0 8H9a3 3 0 0 0 0 6h8"/></svg></span><strong>Booking a Ride</strong><span>Find, book and cancel rides</span><svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<button type="button" class="rr-category" data-category="offering" aria-pressed="false"><span class="rr-iconbox"><svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10 2-5h10l2 5M3 12l2-2h14l2 2v6H3zM5 18v2m14-2v2M7 14h2m6 0h2"/></svg></span><strong>Offering a Ride</strong><span>Driver registration and trips</span><svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<button type="button" class="rr-category" data-category="fares" aria-pressed="false"><span class="rr-iconbox"><svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h18m0 4h-6a2 2 0 0 0 0 4h6"/></svg></span><strong>Fares and Payments</strong><span>Shared travel costs</span><svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<button type="button" class="rr-category" data-category="account" aria-pressed="false"><span class="rr-iconbox"><svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 4.5-3 7.5-8 10-5-2.5-8-5.5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg></span><strong>Account and Safety</strong><span>Profile and safety concerns</span><svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+            <div class="rr-faq-area" id="faq-list">
+                <div class="rr-faq-heading"><div><p class="rr-kicker">QUICK ANSWERS</p><h2>Frequently asked questions</h2></div><button class="rr-text-button" id="show-all" type="button">Show all questions</button></div>
+                <p class="rr-results" id="faq-count" role="status" aria-live="polite">8 questions</p>
+                <div class="rr-faq-list"><details class="rr-faq" data-category="booking"><summary>How do I book a ride?</summary><div class="rr-answer"><p>On the homepage, select your departure, destination, date and seats, then choose Search rides. The current site directs you to login; a live booking confirmation system is not available here. <a href="index.html">Find a ride</a>.</p></div></details>
+<details class="rr-faq" data-category="offering"><summary>How can I register as a driver?</summary><div class="rr-answer"><p>Choose Sign up, select the driver account type and complete the registration form with accurate personal, license and vehicle details. Submission does not guarantee verification. <a href="driver-signup.html">Driver registration</a>.</p></div></details>
+<details class="rr-faq" data-category="offering"><summary>How do I offer a ride?</summary><div class="rr-answer"><p>Choose Offer a ride from the navigation. The current site directs you to login. When trip posting is available, provide the route, departure time, available seats and agreed fare.</p></div></details>
+<details class="rr-faq" data-category="fares"><summary>How are ride fares calculated?</summary><div class="rr-answer"><p>RooRide is intended for sharing travel costs, such as fuel and tolls. Confirm the agreed fare before travelling. No automatic fare formula or payment gateway is confirmed.</p></div></details>
+<details class="rr-faq" data-category="booking"><summary>How can I cancel my booking?</summary><div class="rr-answer"><p>Inform the driver as soon as possible and provide a reason. If a booking management option becomes available, use it to cancel. No cancellation fee or refund policy is defined here.</p></div></details>
+<details class="rr-faq" data-category="account offering"><summary>How does driver verification work?</summary><div class="rr-answer"><p>The driver registration form collects identity, license and vehicle information. A formal review and approval process is planned, not confirmed as active. Always check details before travelling.</p></div></details>
+<details class="rr-faq" data-category="account"><summary>How can I report a safety concern?</summary><div class="rr-answer"><p>Use the demo issue form below to test reporting. It does not send a message to a live team. In a real emergency contact local emergency services. <a href="#report-issue">Open issue form</a>.</p></div></details>
+<details class="rr-faq" data-category="account"><summary>How can I update my profile?</summary><div class="rr-answer"><p>Use the existing Profile or Settings link in the footer to reach login. A working profile editing service is not confirmed in the current frontend.</p></div></details></div>
+                <p id="no-results" class="rr-note" hidden>No matching questions. Try another search or show all questions.</p>
+            </div>
+        </section>
+        <section class="rr-section rr-soft" id="report-issue">
+            <div class="rr-wrap rr-support-layout">
+                <div class="rr-support-intro"><span class="rr-iconbox"><svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2zM8 8h8m-8 4h5"/></svg></span><p class="rr-kicker">STILL HAVE A QUESTION?</p><h2>Need more help?</h2><p>Use this simple form to try RooRide’s issue-reporting experience. Please do not enter sensitive information.</p><div class="rr-note"><svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 4.5-3 7.5-8 10-5-2.5-8-5.5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg><p><strong>Demo only.</strong> Your message will not be sent or saved by this page. For urgent safety concerns, contact local emergency services.</p></div></div>
+                <form class="rr-card rr-form" id="support-form" novalidate>
+                    <h3>Contact &amp; report an issue</h3>
+                    <div class="rr-form-row"><div><label for="full-name">Full name</label><input id="full-name" name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="100"></div><div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></div></div>
+                    <div><label for="issue-category">Issue category</label><select id="issue-category" name="category" required><option value="">Select a category</option><option value="booking">Booking a Ride</option><option value="offering">Offering a Ride</option><option value="fares">Fares and Payments</option><option value="account">Account and Profile</option><option value="safety">Safety Concern</option><option value="other">Other</option></select></div>
+                    <div><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell us how we can help…" rows="4" required minlength="10" maxlength="1000"></textarea><small>10–1,000 characters. Avoid personal documents or payment details.</small></div>
+                    <button type="submit" class="rr-button" disabled id="support-submit">Submit message <svg class="rr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+                    <noscript><p>Enable JavaScript to use this demo form.</p></noscript>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+    <div class="footermain">
+        <div class="footerlogo"><img src="footer-logo.png" alt="RooRide Logo"><p>A service for convenient and safe shared rides.</p><a href="login.html?intent=booking" class="footerbutton">Find a ride →</a></div>
+        <div class="footerlinks"><h4>Trips</h4><a href="login.html?intent=booking">Find a ride</a><a href="login.html?intent=offer">Offer a ride</a><a href="login.html">My trips</a></div>
+        <div class="footerlinks"><h4>My RooRide</h4><a href="login.html">Profile</a><a href="login.html">Reviews and ratings</a><a href="login.html">Settings</a></div>
+        <div class="footerlinks"><h4>Help</h4><a href="help.html" aria-current="page">Help Center</a><a href="safety.html">Safety</a><a href="rules.html">Service rules</a></div>
+    </div>
+    <div class="footerbottom"><p>© 2026 RooRide. All rights reserved.</p><div class="footerpolicy"><a href="terms.html">Terms of use</a><span>|</span><a href="privacy.html">Privacy policy</a></div></div>
+</footer>
+</body>
+</html>

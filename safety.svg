@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="300" viewBox="0 0 440 300" fill="none">
+  <title>Shield and shared car</title>
+  <path d="M73 155C70 83 144 35 226 39c84 4 144 49 144 122s-58 104-139 104S76 239 73 155Z" fill="#E5F1E8"/>
+  <path d="M30 242h379" stroke="#B7CEBE" stroke-width="2" stroke-linecap="round"/>
+  <path d="M44 195c31-19 43-4 72-17s38-40 62-45" stroke="#8DB49B" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+  <path d="M286 47c26 16 48 22 73 26v56c0 39-27 66-73 86-46-20-73-47-73-86V73c25-4 47-10 73-26Z" fill="#07552C" stroke="#073E2C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M286 65c20 12 38 17 56 21v43c0 29-21 51-56 68-35-17-56-39-56-68V86c18-4 36-9 56-21Z" stroke="#87B99C" stroke-width="2"/>
+  <circle cx="286" cy="128" r="33" fill="#08784C"/>
+  <path d="m269 128 12 12 24-27" stroke="#FFF4E2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m111 174 19-43c4-10 13-16 24-16h53c11 0 20 6 25 16l20 43" fill="#FFF4E2" stroke="#073E2C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m137 148 7-17h32v31h-47l8-14Zm47-17h24c6 0 9 4 12 10l10 21h-46v-31Z" fill="#B5D7C0" stroke="#073E2C" stroke-width="2"/>
+  <path d="M101 174c6-7 16-12 27-12h109c11 0 22 5 28 13l11 16v27c0 7-5 12-12 12H102c-7 0-12-5-12-12v-27l11-17Z" fill="#08784C" stroke="#073E2C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M90 194h185M157 174v18m56-18v18" stroke="#073E2C" stroke-width="2"/>
+  <rect x="101" y="184" width="22" height="11" rx="4" fill="#FFB600"/><rect x="244" y="184" width="22" height="11" rx="4" fill="#FFB600"/>
+  <rect x="160" y="205" width="45" height="10" rx="3" fill="#FFF4E2"/>
+  <circle cx="128" cy="227" r="17" fill="#073E2C"/><circle cx="128" cy="227" r="7" fill="#B5D7C0"/><circle cx="239" cy="227" r="17" fill="#073E2C"/><circle cx="239" cy="227" r="7" fill="#B5D7C0"/>
+  <path d="M82 68v22m-11-11h22M385 146v16m-8-8h16" stroke="#FFB600" stroke-width="4" stroke-linecap="round"/><circle cx="173" cy="59" r="5" fill="#FFB600"/><circle cx="376" cy="218" r="5" fill="#08784C"/>
+</svg>

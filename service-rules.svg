@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="300" viewBox="0 0 440 300" fill="none">
+  <title>Shared journey guidelines checklist</title>
+  <path d="M69 154C69 78 133 39 221 39c91 0 150 47 150 120 0 66-57 106-146 106S69 227 69 154Z" fill="#E5F1E8"/>
+  <path d="M75 242h294" stroke="#B7CEBE" stroke-width="2" stroke-linecap="round"/>
+  <rect x="129" y="58" width="155" height="184" rx="13" fill="#07552C" stroke="#073E2C" stroke-width="3"/>
+  <rect x="141" y="71" width="131" height="158" rx="7" fill="#FFFFFF"/>
+  <path d="M182 60a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v13h-48V60Z" fill="#FFB600" stroke="#073E2C" stroke-width="2"/>
+  <path d="M198 52a8 8 0 0 1 16 0" stroke="#073E2C" stroke-width="3"/>
+  <g stroke="#08784C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="155" y="94" width="18" height="18" rx="4" fill="#E5F1E8"/><path d="m159 103 4 4 7-9"/><rect x="155" y="125" width="18" height="18" rx="4" fill="#E5F1E8"/><path d="m159 134 4 4 7-9"/><rect x="155" y="156" width="18" height="18" rx="4" fill="#E5F1E8"/><path d="m159 165 4 4 7-9"/><rect x="155" y="187" width="18" height="18" rx="4" fill="#E5F1E8"/><path d="m159 196 4 4 7-9"/></g>
+  <path d="M187 99h69m-69 8h46m-46 23h69m-69 8h47m-47 23h69m-69 8h40m-40 23h69m-69 8h51" stroke="#B5C9BC" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="302" cy="172" r="51" fill="#FFF4E2" stroke="#073E2C" stroke-width="3"/>
+  <path d="m272 164 7-17h46l8 17m-65 5 5-5h59l5 5v19h-69v-19Z" fill="#08784C" stroke="#073E2C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m282 151-4 13h49l-5-13Z" fill="#B5D7C0"/><path d="M275 176h8m39 0h8" stroke="#FFB600" stroke-width="4" stroke-linecap="round"/><path d="M276 188v5m53-5v5" stroke="#073E2C" stroke-width="5" stroke-linecap="round"/>
+  <path d="M86 72v20M76 82h20m266 27v16m-8-8h16" stroke="#FFB600" stroke-width="4" stroke-linecap="round"/><circle cx="330" cy="65" r="5" fill="#FFB600"/><circle cx="97" cy="206" r="5" fill="#08784C"/>
+  <path d="M89 155c10-25 17-31 30-37m203 105c16 4 28 0 40-9" stroke="#8DB49B" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+</svg>
